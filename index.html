@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive choropleth map visualizing flood disaster risk across Indian states using D3.js. Explore extreme, high, moderate, and low flood risk zones." />
+  <title>India Flood Disaster Risk Map</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1>India Flood Disaster Risk</h1>
+    <p>Interactive Choropleth — State-Level Flood Vulnerability Assessment</p>
+  </header>
+
+  <div class="main-container">
+    <div class="map-container glass" id="mapContainer">
+      <div class="loading" id="loadingIndicator">LOADING MAP</div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="filter-section glass" style="padding:18px;">
+        <div class="filter-title">Zone Filter</div>
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-tier="all">All Zones</button>
+          <button class="filter-btn" data-tier="extreme">Extreme</button>
+          <button class="filter-btn" data-tier="high">High</button>
+          <button class="filter-btn" data-tier="moderate">Moderate</button>
+          <button class="filter-btn" data-tier="low">Low</button>
+        </div>
+      </div>
+
+      <div class="legend-section glass" style="padding:18px;" id="legendSection">
+        <div class="legend-title">Risk Legend</div>
+      </div>
+
+      <div class="stats-section glass" style="padding:18px;" id="statsSection">
+        <div class="legend-title">Quick Stats</div>
+        <div class="stat-row"><span class="stat-label">Total States</span><span class="stat-value" id="statTotal">—</span></div>
+        <div class="stat-row"><span class="stat-label">Extreme Risk</span><span class="stat-value" id="statExtreme">—</span></div>
+        <div class="stat-row"><span class="stat-label">High Risk</span><span class="stat-value" id="statHigh">—</span></div>
+        <div class="stat-row"><span class="stat-label">Moderate Risk</span><span class="stat-value" id="statModerate">—</span></div>
+        <div class="stat-row"><span class="stat-label">Low Risk</span><span class="stat-value" id="statLow">—</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-name" id="tipName"></div>
+    <div class="tooltip-tier" id="tipTier"></div>
+    <div class="tooltip-row"><span>Rivers:</span><span id="tipRivers"></span></div>
+    <div class="tooltip-row"><span>Last Flood:</span><span id="tipYear"></span></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
